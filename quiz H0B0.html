@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Officielle Quiz H0B0</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f0f0f0; margin:0; padding:0; }
+.container { max-width:700px; margin:auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.2); }
+header { display:flex; align-items:center; margin-bottom:20px; }
+header img { height:60px; margin-right:15px; }
+header h1 { font-size:1.5em; }
+section { margin-bottom:20px; }
+p { font-size:1em; line-height:1.4; }
+#qrcode { margin:20px auto; }
+a { color:#333; text-decoration:underline; }
+@media print {
+  body { background:#fff; }
+  .container { box-shadow:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Entête avec logo -->
+  <header>
+    <img src="logo.png" alt="Logo NL Formation"> <!-- Remplacer par ton logo -->
+    <h1>Fiche Officielle – Quiz H0B0</h1>
+  </header>
+
+  <!-- Instructions stagiaire -->
+  <section>
+    <p>Pour participer au quiz H0B0 :</p>
+    <ol>
+      <li>Scannez le QR code ci-dessous avec votre téléphone.</li>
+      <li>Renseignez vos informations : Nom, Prénom, Société.</li>
+      <li>Complétez le questionnaire. Vos réponses sont **confidentielles**.</li>
+      <li>Les résultats et l’export PDF sont accessibles uniquement par le formateur.</li>
+    </ol>
+    <p>Si vous ne pouvez pas scanner le QR code, utilisez ce lien :</p>
+    <a id="quizLink" href="#" target="_blank">Accéder au quiz H0B0</a>
+  </section>
+
+  <!-- QR code -->
+  <div id="qrcode"></div>
+</div>
+
+<!-- Librairie QR code -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// URL du quiz – remplacer par l'URL réelle
+const urlQuiz = "https://tonsite.com/quiz-H0B0.html";
+document.getElementById("quizLink").href = urlQuiz;
+
+// Génération du QR code
+new QRCode(document.getElementById("qrcode"), {
+    text: urlQuiz,
+    width: 200,
+    height: 200,
+    colorDark : "#000000",
+    colorLight : "#ffffff",
+    correctLevel : QRCode.CorrectLevel.H
+});
+</script>
+
+</body>
+</html>
